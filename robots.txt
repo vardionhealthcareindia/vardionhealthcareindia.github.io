@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vardionhealthcareindia.github.io/sitemap.xml
