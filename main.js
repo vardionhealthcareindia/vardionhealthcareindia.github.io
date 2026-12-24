@@ -1,0 +1,6 @@
+const toggle=document.querySelector('.menu-toggle');const nav=document.querySelector('.nav');
+if(toggle){toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',open?'true':'false');});}
+document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle?.setAttribute('aria-expanded','false');}));
+document.getElementById('year').textContent=new Date().getFullYear();
+document.querySelectorAll('[data-enquiry]').forEach(el=>el.addEventListener('click',()=>{const sel=document.getElementById('type');if(sel){sel.value=el.dataset.enquiry.includes('Government')?'Government Tender / Procurement':el.dataset.enquiry;}}));
+document.getElementById('enquiryForm').addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('name').value.trim();const type=document.getElementById('type').value;const message=document.getElementById('message').value.trim();const text=`Hello Vardion Healthcare,%0A%0AI would like to make a business enquiry.%0AName: ${encodeURIComponent(name)}%0AEnquiry: ${encodeURIComponent(type)}%0ADetails: ${encodeURIComponent(message)}`;window.open(`https://wa.me/919448357249?text=${text}`,'_blank','noopener');});
